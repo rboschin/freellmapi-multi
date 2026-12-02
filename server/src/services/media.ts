@@ -29,6 +29,7 @@ import { FREEAI_BASE_URL, freeAiAudioUrl } from '../providers/freeai.js';
 import { KENARI_BASE_URL, requireKenariFreeModel } from '../providers/kenari.js';
 import { PLUGSKY_BASE_URL } from '../providers/plugsky.js';
 import { NOVAI_BASE_URL } from '../providers/novai.js';
+import { apifyImage, apifyVideo, ApifyMediaError } from './media-apify.js';
 import { VarosityMediaError, varosityImage, varositySpeech, varosityVideo } from './media-varosity.js';
 import { RimeMediaError, rimeSpeech, rimeTranscription } from './media-rime.js';
 import { googleLiveTranscription } from './media-google-live.js';
@@ -40,12 +41,12 @@ import { meterCloudflare, type CloudflareNeuronCapError } from './cloudflare-neu
 
 /** Platforms with a media adapter below. catalog-sync gates media rows on this
  *  (decoupled from the chat provider registry — e.g. SiliconFlow is media-only). */
-export const MEDIA_PLATFORMS = new Set(['blaze', 'aihorde', 'xkiro', 'nvidia', 'pollinations', 'cloudflare', 'siliconflow', 'google', 'speechify', 'electronhub', 'freeai', 'kenari', 'plugsky', 'ovh', 'mistral', 'novai', 'varosity', 'rime', 'groq', 'freetts', 'typecast', 'cartesia', 'silvr']);
+export const MEDIA_PLATFORMS = new Set(['blaze', 'aihorde', 'xkiro', 'nvidia', 'pollinations', 'cloudflare', 'siliconflow', 'google', 'speechify', 'electronhub', 'freeai', 'kenari', 'plugsky', 'ovh', 'mistral', 'novai', 'varosity', 'rime', 'groq', 'freetts', 'typecast', 'cartesia', 'silvr', 'apify']);
 
 /** Video uses a dedicated optional catalog registry so binaries that predate
  *  this modality ignore the rows instead of accidentally ingesting them as
  *  chat models. Keep its adapter allowlist separate for the same reason. */
-export const VIDEO_PLATFORMS = new Set(['pollinations', 'huggingface', 'novai', 'varosity']);
+export const VIDEO_PLATFORMS = new Set(['pollinations', 'huggingface', 'novai', 'varosity', 'apify']);
 
 /** Platforms whose free media path needs no API key (anonymous). */
 const KEYLESS_CAPABLE = new Set(['pollinations','aihorde']);
@@ -101,6 +102,7 @@ export interface ImageResult {
 async function nativeMediaResult<T>(work: Promise<T>): Promise<T> {
   try { return await work; }
   catch (error) {
+    if (error instanceof ApifyMediaError) throw new MediaError(error.message, error.status);
     if (error instanceof VarosityMediaError) throw new MediaError(error.message, error.status, error.code, error.retryAfterMs);
     if (error instanceof RimeMediaError) throw new MediaError(error.message, error.status, error.code, error.retryAfterMs);
     if (error instanceof FreeTtsMediaError) throw new MediaError(error.message, error.status, error.code, error.retryAfterMs);
@@ -510,6 +512,8 @@ async function callImageProvider(
     }
     case 'varosity':
       return nativeMediaResult(varosityImage(row.model_id, key, p));
+    case 'apify':
+      return nativeMediaResult(apifyImage(row.model_id, key, p));
     case 'novai':
       return callNovaiImage(row, key, p);
     case 'plugsky': {
@@ -946,6 +950,8 @@ async function callVideoProvider(
   switch (row.platform) {
     case 'varosity':
       return nativeMediaResult(varosityVideo(row.model_id, key, p, clientSignal));
+    case 'apify':
+      return nativeMediaResult(apifyVideo(row.model_id, key, p, clientSignal));
     case 'novai':
       return callNovaiVideo(row, key, p, clientSignal);
     case 'pollinations': {
@@ -1351,7 +1357,8 @@ export async function runImageGeneration(model: string | undefined, params: Imag
     do {
       const { credential, budgetBlocked, cooldownBlocked, cooldownRetryAfterMs } = KEYLESS_CAPABLE.has(row.platform)
         ? { credential: { id: null, key: null, baseUrl: null, release: () => {} }, budgetBlocked: false, cooldownBlocked: false, cooldownRetryAfterMs: undefined }
-        : reserveProviderCredential(row, 0, keyId => tried.has(keyId));
+        // An Apify 429 is an Actor's monthly allowance: honor the cooldown, as the video chain does.
+        : reserveProviderCredential(row, 0, keyId => tried.has(keyId) || (row.platform === 'apify' && isOnCooldown(row.platform, row.model_id, keyId)));
       if (!credential) {
         if (budgetBlocked) {
           lastError = new MediaError('Monthly key budget exhausted', 429, 'quota_exceeded');
@@ -1375,7 +1382,7 @@ export async function runImageGeneration(model: string | undefined, params: Imag
       } catch (err: any) {
         const e = err instanceof MediaError ? err : new MediaError(String(err?.message ?? err), 502);
         logMedia(row, credential.id, 'error', Date.now() - started, e.message.slice(0, 300));
-        if (row.platform === 'custom' && e.status === 429 && credential.id != null) {
+        if ((row.platform === 'custom' || row.platform === 'apify') && e.status === 429 && credential.id != null) {
           setCooldown(row.platform, row.model_id, credential.id, e.retryAfterMs);
         }
         lastError = e;
