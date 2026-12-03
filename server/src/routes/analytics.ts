@@ -491,48 +491,13 @@ analyticsRouter.get('/by-key', (req: Request, res: Response) => {
   })));
 });
 
-// Stats grouped by client profile.
-analyticsRouter.get('/by-client-profile', (req: Request, res: Response) => {
-  const range = (req.query.range as string) ?? '7d';
-  const since = getSinceTimestamp(range);
-  const db = getDb();
+// Fork-specific client-profile analytics routes are registered by importing
+// them here. When this module is absent (upstream-only deployment) these
+// routes simply are not available; the dashboard handles that gracefully.
+import { registerClientProfileRoutes } from './client-profile-analytics.js';
+registerClientProfileRoutes(analyticsRouter);
 
-  const rows = db.prepare(`
-    SELECT
-      r.client_profile_id as profile_id,
-      p.name as name,
-      COUNT(*) as requests,
-      SUM(CASE WHEN r.status = 'success' THEN 1 ELSE 0 END) * 100.0 / NULLIF(SUM(CASE WHEN r.status <> 'canceled' THEN 1 ELSE 0 END), 0) as success_rate,
-      AVG(r.latency_ms) as avg_latency_ms,
-      SUM(r.input_tokens) as total_input_tokens,
-      SUM(r.output_tokens) as total_output_tokens
-    FROM requests r
-    LEFT JOIN client_profiles p ON p.id = r.client_profile_id
-    WHERE r.client_profile_id IS NOT NULL AND r.created_at >= ?
-    GROUP BY r.client_profile_id
-    ORDER BY requests DESC
-    LIMIT 50
-  `).all(since) as any[];
-
-  res.json(rows.map(r => ({
-    profileId: r.profile_id,
-    name: r.name ?? null,
-    requests: r.requests,
-    successRate: Math.round((r.success_rate ?? 0) * 10) / 10,
-    avgLatencyMs: Math.round(r.avg_latency_ms),
-    totalInputTokens: r.total_input_tokens ?? 0,
-    totalOutputTokens: r.total_output_tokens ?? 0,
-  })));
-});
-
-// Bucketing shared by every timeline endpoint: the viewer's local offset from
-// UTC (so hour/day boundaries follow their wall clock rather than UTC) and the
-// bucket size, defaulting to hourly for the 24h window and daily beyond it.
-// tzOffset is whitelisted to a sane integer range and bound as a parameter,
-// never interpolated into SQL. dateFormat comes from a hardcoded whitelist.
-//
-// The single current offset applies to the whole range (SQLite has no tz
-// database), so buckets on the far side of a DST transition sit 1h off.
+// Shared bucketing helper used by all timeline endpoints.
 function timelineBucketing(req: Request) {
   const range = (req.query.range as string) ?? '7d';
   const interval = (req.query.interval as string) ?? (range === '24h' ? 'hour' : 'day');
@@ -547,68 +512,6 @@ function timelineBucketing(req: Request) {
 
   return { since, dateFormat, tzModifier };
 }
-
-// Usage timeline grouped by client profile: one (bucket, profile) pair per
-// row, feeding the dashboard's multi-profile overview chart. The single-profile
-// drill-down a table row opens lives on the /:profileId route below, so both
-// charts bucket time identically and are directly comparable.
-//
-// Reads the raw `requests` table on purpose, like both sibling profile routes:
-// these totals have to agree with the client-profile table sitting next to the
-// chart, and pruning (`REQUEST_ANALYTICS_MAX_ROWS`) drops raw rows on both
-// routes alike rather than leaving one window wider than the other.
-analyticsRouter.get('/by-client-profile-timeline', (req: Request, res: Response) => {
-  const { since, dateFormat, tzModifier } = timelineBucketing(req);
-  const db = getDb();
-
-  const rows = db.prepare(`
-    SELECT
-      strftime(?, r.created_at, ?) as timestamp,
-      r.client_profile_id as profile_id,
-      p.name as name,
-      COUNT(*) as requests,
-      SUM(CASE WHEN r.status = 'success' THEN 1 ELSE 0 END) as success_count,
-      SUM(CASE WHEN r.status = 'error' THEN 1 ELSE 0 END) as error_count
-    FROM requests r
-    LEFT JOIN client_profiles p ON p.id = r.client_profile_id
-    WHERE r.client_profile_id IS NOT NULL AND r.created_at >= ?
-    GROUP BY timestamp, r.client_profile_id
-    ORDER BY timestamp ASC
-  `).all(dateFormat, tzModifier, since) as any[];
-
-  res.json(rows.map(r => ({
-    timestamp: r.timestamp,
-    profileId: r.profile_id,
-    name: r.name ?? null,
-    requests: r.requests,
-    successCount: r.success_count,
-    errorCount: r.error_count,
-  })));
-});
-
-// Timeline for a specific client profile.
-analyticsRouter.get('/by-client-profile/:profileId/timeline', (req: Request, res: Response) => {
-  const { since, dateFormat, tzModifier } = timelineBucketing(req);
-  const profileId = Number(req.params.profileId);
-  const db = getDb();
-
-  if (!Number.isInteger(profileId)) {
-    res.status(400).json({ error: 'invalid profile id' });
-    return;
-  }
-
-  const rows = db.prepare(`
-    SELECT
-      strftime(?, created_at, ?) as timestamp,
-      COUNT(*) as requests
-    FROM requests
-    WHERE client_profile_id = ? AND created_at >= ?
-    GROUP BY timestamp
-    ORDER BY timestamp ASC
-  `).all(dateFormat, tzModifier, profileId, since) as any[];
-
-  res.json(rows);
-});
 
 // Timeline data
 analyticsRouter.get('/timeline', (req: Request, res: Response) => {
