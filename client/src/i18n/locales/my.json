@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Setup code",
     "setupCodePlaceholder": "ဆာဗာမှတ်တမ်းများမှ ကုဒ်",
-    "setupCodeHint": "အခြားစက်ပစ္စည်းမှ စတင်တပ်ဆင်ရန်အတွက် စတင်ချိန်တွင် ဆာဗာမှတ်တမ်းများတွင် တစ်ကြိမ်တည်း ပုံနှိပ်ထားသော ကုဒ်ကို လိုအပ်သည်။",
+    "setupCodeHint": "ဆာဗာမှတ်တမ်းများမှ တစ်ကြိမ်သုံး ကုဒ်ကို ထည့်ပါ။",
     "changePassword": "စကားဝှက်ပြောင်းရန်",
     "changeEmail": "အီးမေးလ်ပြောင်းရန်",
     "forgotPassword": "စကားဝှက်မေ့နေပါသလား?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "လစဉ် token ဘတ်ဂျက်",
     "remaining": "ကျန်ရှိသော",
     "used": "အသုံးပြုပြီးသော",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ဤပြက္ခဒိန်လ စတင်ချိန်မှစ၍ ချတ်တောင်းဆိုမှုများ၊ ထုတ်ပြန်ထားသော လစဉ်ခွဲတမ်းရှိသည့် မော်ဒယ်များတွင်သာ။ မော်ဒယ်အားလုံး စုစုပေါင်း {total} အသုံးပြုခဲ့သည်။ FreeLLMAPI ပြင်ပမှ ဝန်ဆောင်မှုပေးသူထံ ပို့သော အသွားအလာကို မရေတွက်ပါ။",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "ဒီမှာ key ကို paste လုပ်ပါ",
     "pasteSeveral": "အများအပြား ကူးထည့်ရန်",
     "keyOptionalHint": "ရွေးချယ်နိုင်သည်: အမည်မသိ အခမဲ့အဆင့် (IP တစ်ခုစီအလိုက် နှုန်းကန့်သတ်) အတွက် ကွက်လပ်ထားပါ၊ သို့မဟုတ် သင့်အကောင့်ကို အသုံးပြုရန် ကိုယ်ပိုင်ကီးကို ကူးထည့်ပါ။",
+    "spacesTokenHint": "ရွေးချယ်နိုင်သည်။ ရွေးထားသော ထုတ်ဝေသူ၏ Space သို့ သင့်တိုကင်ကို ပေးပို့မည်။ အခမဲ့ကိုယ်ပိုင်အကောင့်မှ မော်ဒယ်ခေါ်သုံးရန်သာ ခွင့်ပြုထားသည့် သီးခြားတိုကင်ကို သုံးပါ၊ သို့မဟုတ် အမည်မဖော်ဘဲ သုံးရန် ကွက်လပ်ထားပါ။",
     "enable": "ဖွင့်ပါ",
     "noProviderKeys": "Provider key မရှိသေးပါ။ လမ်းကြောင်းစတင်ရန် အထက်တွင် တစ်ခုထည့်ပါ။",
     "filterPlaceholder": "စစ်ထုတ်ပေးသူများ သို့မဟုတ် သော့များ",
@@ -1347,7 +1348,10 @@
     "versionReady": "ဗားရှင်း {version} ထည့်သွင်းရန် အသင့်ဖြစ်ပါပြီ",
     "releaseNotes": "ထုတ်ဝေမှု မှတ်စုများ",
     "tryAgain": "ထပ်ကြိုးစားပါ",
-    "offline": "အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။"
+    "offline": "အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။",
+    "storeTitle": "အပ်ဒိတ်များကို Microsoft Store မှ ရရှိပါသည်",
+    "storeDetail": "setup .exe ကို မသုံးပါနှင့်။ ၎င်းသည် ဒေတာသီးခြားရှိသော ဒုတိယအက်ပ်ကို ထည့်သွင်းပါသည်။",
+    "openStore": "Store ဖွင့်ရန်"
   },
   "search": {
     "tab": "Search",

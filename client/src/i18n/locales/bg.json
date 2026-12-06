@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Код за настройка",
     "setupCodePlaceholder": "код от логовете на сървъра",
-    "setupCodeHint": "Настройката от друго устройство изисква еднократния код, отпечатан в логовете на сървъра при стартиране.",
+    "setupCodeHint": "Въведете еднократния код от логовете на сървъра.",
     "changePassword": "Смяна на паролата",
     "changeEmail": "Смяна на имейла",
     "forgotPassword": "Забравена парола?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Месечен бюджет за жетони",
     "remaining": "Останали",
     "used": "Употребявана",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Заявки за чат от началото на този календарен месец, само за модели с публикувана месечна квота. Всички модели заедно са използвали {total}. Трафикът, който изпращате до доставчик извън FreeLLMAPI, не се отчита.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "Постави ключа тук",
     "pasteSeveral": "Поставяне на няколко",
     "keyOptionalHint": "По избор: оставете празно за анонимното безплатно ниво (ограничение по IP) или поставете собствен ключ, за да използвате акаунта си.",
+    "spacesTokenHint": "По избор: Space на избрания издател получава токена ви. Използвайте отделен токен само за инференция от безплатен личен акаунт или оставете полето празно за анонимен достъп.",
     "enable": "Включи",
     "noProviderKeys": "Все още няма ключове за доставчика. Добавете една по-горе, за да започнете маршрутизирането.",
     "filterPlaceholder": "Доставчици на филтри или ключове",
@@ -1347,7 +1348,10 @@
     "versionReady": "Версия {version} е готова за инсталиране",
     "releaseNotes": "Бележки по изданието",
     "tryAgain": "Опитай отново",
-    "offline": "Проверете интернет връзката си и опитайте отново."
+    "offline": "Проверете интернет връзката си и опитайте отново.",
+    "storeTitle": "Актуализациите идват от Microsoft Store",
+    "storeDetail": "Не използвайте инсталатора .exe. Той инсталира второ приложение с отделни данни.",
+    "openStore": "Отвори Store"
   },
   "search": {
     "tab": "Search",

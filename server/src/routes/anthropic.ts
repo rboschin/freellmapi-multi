@@ -20,6 +20,7 @@ import { resolveTaskType } from '../lib/task-type.js';
 import { repairToolArguments, toolSchemaMap } from '../lib/tool-args.js';
 import { invalidToolArgumentsError, invalidToolCallReasons, isToolArgumentValidationEnabled } from '../lib/tool-validate.js';
 import { rescueInlineToolCalls, startsWithDialectMarker, couldBecomeDialectMarker, containsDialectMarker, startsWithJsonToolCallShape, couldBecomeJsonToolCallShape, indexOfDialectMarker, partialDialectMarkerTail } from '../lib/tool-call-rescue.js';
+import { ToolCallAccumulator, type ToolCallAcc } from '../lib/tool-call-accumulator.js';
 import { sanitizeProviderErrorMessage } from '../lib/error-redaction.js';
 import { convertDocumentBlock, documentRejectionMessage } from '../lib/anthropic-documents.js';
 import { isClientAbortError, newClientAbortError, newHedgeAbortError, isUpstreamClassificationOutput } from '../lib/error-classify.js';
@@ -939,7 +940,7 @@ export async function handleMessages(req: Request, res: Response): Promise<void>
       if (stream) {
         try {
           await streamCompletion(res, route, messages, routeOptions, {
-            start, attempt, attemptLog, clientGone: () => clientGone, requestedModel, estimatedInputTokens, tools, pinnedModelId,
+            start, attempt, attemptLog, clientGone: () => clientGone, estimatedInputTokens, tools, pinnedModelId,
             sessionId, sessionMessages, pinned: resolved.pinned, stickyScope, strategyKey, disarmHedge: dispatchCtx.disarmHedge, state, clientMaxTokens,
             onCommit: () => { contentCommitted = true; stopKeepalive(); },
           });
@@ -1029,7 +1030,7 @@ export async function handleMessages(req: Request, res: Response): Promise<void>
         id: newMessageId(),
         type: 'message',
         role: 'assistant',
-        model: requestedModel,
+        model: route.modelId,
         content: toAnthropicContent(respMsg),
         stop_reason: mapStopReason(result.choices?.[0]?.finish_reason ?? null, respToolCalls.length > 0),
         stop_sequence: null,
@@ -1089,7 +1090,6 @@ interface StreamCtx {
   attempt: number;
   attemptLog: AttemptRecord[];
   clientGone: () => boolean;
-  requestedModel: string;
   estimatedInputTokens: number;
   tools?: ChatToolDefinition[];
   pinnedModelId: string | null;
@@ -1137,7 +1137,10 @@ async function streamCompletion(
   // message_delta.delta verbatim (#2011 moved them into `delta`).
   let upstreamSafeguardResults: unknown;
   let sawSafeguardResults = false;
-  const toolAcc = new Map<number, { id?: string; name: string; args: string; thought_signature?: string }>();
+  // #2241: ToolCallAccumulator routes each tool_call entry (missing, repeated
+  // or garbage index; several complete calls packed into one delta).
+  const toolAcc = new ToolCallAccumulator();
+  const thoughtSignatures = new Map<ToolCallAcc, string>();
 
   // Inline-dialect hold window (#231): the first text is held until it either
   // matches a tool-call dialect marker (held to the end and rescued into
@@ -1167,7 +1170,7 @@ async function streamCompletion(
     writeSse(res, 'message_start', {
       type: 'message_start',
       message: {
-        id: newMessageId(), type: 'message', role: 'assistant', model: ctx.requestedModel,
+        id: newMessageId(), type: 'message', role: 'assistant', model: route.modelId,
         content: [], stop_reason: null, stop_sequence: null,
         usage: { input_tokens: ctx.estimatedInputTokens, output_tokens: 0 },
       },
@@ -1266,29 +1269,12 @@ async function streamCompletion(
       if (choice.finish_reason) upstreamFinish = choice.finish_reason;
 
       for (const tc of choice.delta?.tool_calls ?? []) {
-        let idx: number = (tc as any).index;
-        if (typeof idx !== 'number') {
-          // #2117: some relays omit `index`. A new id starts a new call; no id
-          // (or the same id) continues the latest one. Merging them all into
-          // slot 0 glued parallel calls' arguments into invalid JSON.
-          const known = tc.id ? [...toolAcc.entries()].find(([, a]) => a.id === tc.id) : undefined;
-          const last = toolAcc.size > 0 ? Math.max(...toolAcc.keys()) : 0;
-          const lastId = toolAcc.get(last)?.id;
-          idx = known ? known[0] : (tc.id && lastId && lastId !== tc.id ? last + 1 : last);
-        }
-        if (!toolAcc.has(idx)) toolAcc.set(idx, { id: undefined, name: '', args: '' });
-        const acc = toolAcc.get(idx)!;
-        if (tc.id && !acc.id) acc.id = tc.id;
-        if (tc.function?.name) {
-          // #2117: some relays repeat the full name on every delta; appending
-          // turned "Write" into "WriteWrite", a tool Claude Code does not have.
-          const joined = acc.name + tc.function.name;
-          acc.name = toolNames.has(acc.name) && !toolNames.has(joined) ? acc.name : joined;
-        }
-        if (tc.function?.arguments) acc.args += tc.function.arguments;
+        // #2117: relays that omit `index` or repeat the full name on every
+        // delta are handled by the accumulator too.
+        const acc = toolAcc.add(tc);
         const thoughtSignature = (tc as any).thought_signature ?? (tc as any).thoughtSignature;
-        if (typeof thoughtSignature === 'string' && thoughtSignature.length > 0 && !acc.thought_signature) {
-          acc.thought_signature = thoughtSignature;
+        if (typeof thoughtSignature === 'string' && thoughtSignature.length > 0 && !thoughtSignatures.has(acc)) {
+          thoughtSignatures.set(acc, thoughtSignature);
         }
       }
 
@@ -1329,13 +1315,12 @@ async function streamCompletion(
     // the request schemas, drop any that still aren't valid JSON.
     const schemas = toolSchemaMap(ctx.tools);
     let synthetic = 0;
-    const completedCalls: Array<{ id: string; name: string; arguments: string; thought_signature?: string }> = [...toolAcc.entries()]
-      .sort((a, b) => a[0] - b[0])
-      .map(([, acc]) => ({
+    const completedCalls: Array<{ id: string; name: string; arguments: string; thought_signature?: string }> = toolAcc.entries()
+      .map(acc => ({
         id: acc.id && acc.id.length > 0 ? acc.id : `toolu_${crypto.randomBytes(8).toString('hex')}_${++synthetic}`,
         name: acc.name,
         arguments: repairToolArguments(acc.args || '{}', schemas.get(acc.name)),
-        ...(acc.thought_signature ? { thought_signature: acc.thought_signature } : {}),
+        ...(thoughtSignatures.has(acc) ? { thought_signature: thoughtSignatures.get(acc) } : {}),
       }))
       .filter(c => { try { JSON.parse(c.arguments); return c.name.length > 0; } catch { return false; } });
 

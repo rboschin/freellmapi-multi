@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "koodu iṣeto",
     "setupCodePlaceholder": "koodu lati awọn olupin àkọọlẹ",
-    "setupCodeHint": "Ṣiṣeto lati ẹrọ miiran nilo koodu-akoko kan ti a tẹ sinu awọn akọọlẹ olupin ni ibẹrẹ.",
+    "setupCodeHint": "Tẹ koodu-akoko kan sii lati awọn akọọlẹ olupin.",
     "changePassword": "Yí ọ̀rọ̀ aṣínà padà",
     "changeEmail": "Yí ìmẹ́lì padà",
     "forgotPassword": "Ṣé o gbàgbé ọ̀rọ̀ aṣínà?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Oṣooṣu àmi isuna",
     "remaining": "ti o ku",
     "used": "lo",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "Àwọn ìbéèrè ìbánisọ̀rọ̀ láti ìbẹ̀rẹ̀ oṣù kàlẹ́ńdà yìí, lórí àwọn àwòṣe tí ó ní ìpín oṣooṣù tí a tẹ̀ jáde nìkan. Gbogbo àwòṣe papọ̀ lo {total}. A kò ka ìrìnàjò tí o fi ránṣẹ́ sí olùpèsè ní ìta FreeLLMAPI.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "lẹẹ bọtini nibi",
     "pasteSeveral": "Lẹ̀ ọ̀pọ̀lọpọ̀ mọ́",
     "keyOptionalHint": "Àṣàyàn: fi sílẹ̀ ní òfo fún ìpele ọ̀fẹ́ aláìlórúkọ (ìwọ̀n ààlà fún IP kọ̀ọ̀kan), tàbí lẹ̀ kọ́kọ́rọ́ tìrẹ láti lo àkọọ́lẹ̀ rẹ.",
+    "spacesTokenHint": "Àṣàyàn: Space olùtẹ̀jáde tí o yàn yóò gba token rẹ. Lo token ọ̀tọ̀ fún ṣíṣe àwòṣe nìkan láti àkọọ́lẹ̀ ara ẹni ọ̀fẹ́, tàbí fi sílẹ̀ lófo fún lílò láìfi orúkọ hàn.",
     "enable": "Mu ṣiṣẹ",
     "noProviderKeys": "Ko si awọn bọtini olupese sibẹsibẹ. Ṣafikun ọkan loke lati bẹrẹ ipa-ọna.",
     "filterPlaceholder": "Ajọ awọn olupese tabi awọn bọtini",
@@ -1347,7 +1348,10 @@
     "versionReady": "Ẹ̀yà {version} ti ṣetán láti fi sí i",
     "releaseNotes": "Àkọsílẹ̀ ìtújáde",
     "tryAgain": "Gbìyànjú lẹ́ẹ̀kan sí i",
-    "offline": "Ṣàyẹ̀wò ìsopọ̀ íńtánẹ́ẹ̀tì rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i."
+    "offline": "Ṣàyẹ̀wò ìsopọ̀ íńtánẹ́ẹ̀tì rẹ kí o sì gbìyànjú lẹ́ẹ̀kan sí i.",
+    "storeTitle": "Àwọn àtúnṣe ń wá láti Microsoft Store",
+    "storeDetail": "Má ṣe lo setup .exe. Ó ń fi app kejì sí pẹ̀lú dátà tó yàtọ̀.",
+    "openStore": "Ṣí Store"
   },
   "search": {
     "tab": "Search",

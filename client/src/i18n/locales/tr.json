@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Kurulum kodu",
     "setupCodePlaceholder": "sunucu günlüklerinden kod",
-    "setupCodeHint": "Başka bir cihazdan kurulum, başlangıçta sunucu günlüklerine yazdırılan tek seferlik kodu gerektirir.",
+    "setupCodeHint": "Sunucu günlüklerindeki tek seferlik kodu girin.",
     "changePassword": "Şifre değiştir",
     "changeEmail": "E-posta değiştir",
     "forgotPassword": "Şifrenizi mi unuttunuz?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Aylık token bütçesi",
     "remaining": "kalan",
     "used": "kullanılan",
-    "usedScopeHint": "Yalnızca bu takvim ayının başından bu yana yapılan sohbet istekleri; etkin zincirdeki tüm modeller (özel uç noktalar dâhil) toplanır. FreeLLMAPI dışından sağlayıcıya gönderdiğiniz trafik sayılmaz.",
+    "usedScopeHint": "Bu takvim ayının başından beri sohbet istekleri, yalnızca yayımlanmış aylık kotası olan modellerde. Tüm modeller birlikte {total} kullandı. FreeLLMAPI dışında bir sağlayıcıya gönderdiğiniz trafik sayılmaz.",
     "legendRemainingTitle": "{name} ({platform}) için kalan / aylık bütçe",
     "noPublishedQuota": "+{count} yayımlanmış kotası olmayan",
     "noPublishedQuotaTitle": "Bu modellerin belgelenmiş aylık token bütçesi yok; bu nedenle gösterilecek bir kalan miktar bulunmuyor.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "anahtarı buraya yapıştırın",
     "pasteSeveral": "Birkaçını yapıştır",
     "keyOptionalHint": "İsteğe bağlı: anonim ücretsiz katman için boş bırakın (IP başına hız sınırlı) veya hesabınızı kullanmak için kendi anahtarınızı yapıştırın.",
+    "spacesTokenHint": "İsteğe bağlı: Seçili yayıncının Space’i belirtecinizi alır. Ücretsiz kişisel hesabınızdan yalnızca çıkarıma özel bir belirteç kullanın veya anonim erişim için boş bırakın.",
     "enable": "Etkinleştir",
     "noProviderKeys": "Henüz sağlayıcı anahtarı yok. Yönlendirmeyi başlatmak için yukarıya bir tane ekleyin.",
     "filterPlaceholder": "Sağlayıcıları veya anahtarları filtreleyin",
@@ -1347,7 +1348,10 @@
     "versionReady": "{version} sürümü yüklenmeye hazır",
     "releaseNotes": "Sürüm notları",
     "tryAgain": "Tekrar dene",
-    "offline": "İnternet bağlantınızı kontrol edip tekrar deneyin."
+    "offline": "İnternet bağlantınızı kontrol edip tekrar deneyin.",
+    "storeTitle": "Güncellemeler Microsoft Store'dan gelir",
+    "storeDetail": "Kurulum .exe dosyasını kullanmayın. Ayrı verilerle ikinci bir uygulama kurar.",
+    "openStore": "Store'u aç"
   },
   "search": {
     "tab": "Search",

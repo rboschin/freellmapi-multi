@@ -6,7 +6,7 @@ import { z } from 'zod';
 import type { ChatMessage, ChatToolCall, TokenUsage } from '@freellmapi/shared/types.js';
 import { type RouteResult, type ResolvedChain, type ChainRow, routeRequest, resolveRoutingChain, resolveModelGroupCandidates, resolveStickyPreference, hasEnabledToolsModel, routingReserveTokens, failureAttributionFor } from '../services/router.js';
 import { secondsUntilNextMonth, nextMonthResetAt } from '../services/key-budget.js';
-import { runEmbeddings, EmbeddingsError } from '../services/embeddings.js';
+import { runEmbeddings, EmbeddingsError, clientEmbeddingInputType } from '../services/embeddings.js';
 import { runRerank, RerankError, rerankRetryAfterSec } from '../services/rerank.js';
 import { runSearch, SearchError, searchRetryAfterSec, listSearchEngines } from '../services/search.js';
 import { runDecision, DecisionError, decisionRetryAfterSec, listDecisionModels, DECISION_QUESTION_TYPES } from '../services/decision.js';
@@ -905,6 +905,11 @@ const EmbeddingsBody = z.object({
   // only — bounds checking happens upstream (the provider rejects out-of-range
   // values with a clear 400).
   dimensions: z.number().int().positive().optional(),
+  // Asymmetric endpoints (NVIDIA Nemotron 3.5) need to know which side of the
+  // model this request is: 'passage' when indexing documents, 'query' when
+  // searching. Absent keeps the historical behaviour. Any value is accepted:
+  // one this gateway does not understand is ignored, never a 400.
+  input_type: z.unknown().optional(),
 });
 
 proxyRouter.post('/embeddings', async (req: Request, res: Response) => {
@@ -916,7 +921,7 @@ proxyRouter.post('/embeddings', async (req: Request, res: Response) => {
   }
   const inputs = Array.isArray(parsed.data.input) ? parsed.data.input : [parsed.data.input];
   try {
-    const result = await runEmbeddings(parsed.data.model, inputs, parsed.data.dimensions);
+    const result = await runEmbeddings(parsed.data.model, inputs, parsed.data.dimensions, clientEmbeddingInputType(parsed.data.input_type));
     res.json({
       object: 'list',
       data: result.vectors.map((values, i) => ({ object: 'embedding', index: i, embedding: values })),
@@ -1154,6 +1159,13 @@ const ImageBody = z.object({
   prompt: z.string().min(1),
   n: z.number().int().positive().max(4).optional(),
   size: z.string().optional(),
+  // Source image(s) for editing: base64, data: URL, or https:// URL. Editing
+  // rides the generations endpoint (JSON body) rather than OpenAI's
+  // multipart /images/edits surface.
+  image: z.union([
+    z.string().min(1).max(16 * 1024 * 1024),
+    z.array(z.string().min(1).max(16 * 1024 * 1024)).min(1).max(4),
+  ]).optional(),
   response_format: z.enum(['url', 'b64_json']).optional(),
 });
 
@@ -1177,15 +1189,20 @@ proxyRouter.post('/images/generations', async (req: Request, res: Response) => {
   if (!requireInferenceAuth(req, res)) return;
   const parsed = ImageBody.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: { message: 'Invalid request: `prompt` is required', type: 'invalid_request_error' } });
+    const message = parsed.error.issues.some(i => i.path[0] === 'image')
+      ? 'Invalid request: `image` must be a non-empty string or an array of 1 to 4 non-empty strings'
+      : 'Invalid request: `prompt` is required';
+    res.status(400).json({ error: { message, type: 'invalid_request_error' } });
     return;
   }
   const clientAbort = new AbortController();
   res.once('close', () => { if (!res.writableEnded) clientAbort.abort(); });
   try {
+    // OpenAI's default is `url`: a client that sends no response_format reads data[0].url.
     const result = await runImageGeneration(parsed.data.model, {
       prompt: parsed.data.prompt, n: parsed.data.n, size: parsed.data.size,
-    }, clientAbort.signal);
+      image: parsed.data.image === undefined ? undefined : [parsed.data.image].flat(),
+    }, clientAbort.signal, parsed.data.response_format ?? 'url');
     res.json({
       created: Math.floor(Date.now() / 1000),
       data: result.images,

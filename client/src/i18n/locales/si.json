@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ")",
     "setupCode": "සැකසුම් කේතය",
     "setupCodePlaceholder": "සේවාදායක ලොග් වලින් කේතය",
-    "setupCodeHint": "වෙනත් උපාංගයකින් පිහිටුවීමට ආරම්භයේදී සේවාදායක ලොගවල මුද්‍රණය කර ඇති එක්-වර කේතය අවශ්‍ය වේ.",
+    "setupCodeHint": "සේවාදායක ලොග් වලින් එක්-වර කේතය ඇතුළත් කරන්න.",
     "changePassword": "මුරපදය වෙනස් කරන්න",
     "changeEmail": "ඊමේල් වෙනස් කරන්න",
     "forgotPassword": "මුරපදය අමතකද?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "මාසික සංකේත අයවැය",
     "remaining": "ඉතිරි",
     "used": "භාවිතා කරන ලදී",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "මෙම දින දර්ශන මාසයේ ආරම්භයේ සිට කතාබස් ඉල්ලීම්, ප්‍රකාශිත මාසික කෝටාවක් ඇති මාදිලි මත පමණි. සියලු මාදිලි එක්ව {total} භාවිත කළේය. FreeLLMAPI වලින් පිටත සපයන්නෙකුට යවන තදබදය ගණන් නොගැනේ.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "මෙහි යතුර අලවන්න",
     "pasteSeveral": "කිහිපයක් අලවන්න",
     "keyOptionalHint": "විකල්ප: නිර්නාමික නොමිලේ ස්ථරය සඳහා හිස්ව තබන්න (IP එකකට අනුපාත සීමිත), නැතහොත් ඔබේ ගිණුම භාවිත කිරීමට ඔබේම යතුර අලවන්න.",
+    "spacesTokenHint": "විකල්පයකි: තෝරාගත් ප්‍රකාශකයාගේ Space වෙත ඔබේ ටෝකනය යැවේ. නොමිලේ පුද්ගලික ගිණුමකින් මාදිලිය ධාවනයට පමණක් අවසර ඇති වෙනම ටෝකනයක් භාවිත කරන්න, නැතහොත් නිර්නාමික භාවිතයට හිස්ව තබන්න.",
     "enable": "සබල කරන්න",
     "noProviderKeys": "තවමත් සපයන්නාගේ යතුරු නොමැත. මාර්ගගත කිරීම ආරම්භ කිරීමට ඉහත එකක් එක් කරන්න.",
     "filterPlaceholder": "පෙරහන් සපයන්නන් හෝ යතුරු",
@@ -1347,7 +1348,10 @@
     "versionReady": "අනුවාදය {version} ස්ථාපනයට සූදානම්",
     "releaseNotes": "නිකුතු සටහන්",
     "tryAgain": "නැවත උත්සාහ කරන්න",
-    "offline": "ඔබගේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න."
+    "offline": "ඔබගේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "storeTitle": "යාවත්කාලීන Microsoft Store වෙතින් ලැබේ",
+    "storeDetail": "සැකසුම් .exe භාවිත නොකරන්න. එය වෙනම දත්ත සහිත දෙවන යෙදුමක් ස්ථාපනය කරයි.",
+    "openStore": "Store විවෘත කරන්න"
   },
   "search": {
     "tab": "Search",

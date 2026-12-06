@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "የማዋቀር ኮድ",
     "setupCodePlaceholder": "ኮድ ከአገልጋዩ ምዝግብ ማስታወሻዎች",
-    "setupCodeHint": "ከሌላ መሳሪያ ማዋቀር በሚነሳበት ጊዜ በአገልጋዩ ምዝግብ ማስታወሻዎች ውስጥ የታተመ የአንድ ጊዜ ኮድ ያስፈልገዋል።",
+    "setupCodeHint": "ከአገልጋዩ ምዝግብ ማስታወሻዎች የአንድ ጊዜ ኮዱን ያስገቡ።",
     "changePassword": "የይለፍ ቃል ይቀይሩ",
     "changeEmail": "ኢሜይል ይቀይሩ",
     "forgotPassword": "የይለፍ ቃል ረሱ?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ወርሃዊ ማስመሰያ በጀት",
     "remaining": "የቀረው",
     "used": "ጥቅም ላይ ውሏል",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeLLMAPI is not counted.",
+    "usedScopeHint": "ከዚህ የቀን መቁጠሪያ ወር መጀመሪያ ጀምሮ ያሉ የውይይት ጥያቄዎች፣ የታተመ ወርሃዊ ኮታ ባላቸው ሞዴሎች ላይ ብቻ። ሁሉም ሞዴሎች በአንድ ላይ {total} ተጠቅመዋል። ከFreeLLMAPI ውጭ ወደ አቅራቢ የሚልኩት ትራፊክ አይቆጠርም።",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "ቁልፍ እዚህ ይለጥፉ",
     "pasteSeveral": "ብዙ ለጥፍ",
     "keyOptionalHint": "አማራጭ: ለስም-አልባ ነፃ ደረጃ (በእያንዳንዱ IP የተገደበ) ባዶ ይተዉት፣ ወይም መለያዎን ለመጠቀም የራስዎን ቁልፍ ይለጥፉ።",
+    "spacesTokenHint": "አማራጭ፦ የተመረጠው አሳታሚ Space ቶክንዎን ይቀበላል። ከነጻ የግል መለያ ሞዴልን ለማስኬድ ብቻ የተፈቀደ የተለየ ቶክን ይጠቀሙ፣ ወይም ያለ ስም ለመጠቀም ባዶ ይተዉት።",
     "enable": "አንቃ",
     "noProviderKeys": "እስካሁን ምንም የአቅራቢ ቁልፎች የሉም። ማዘዋወር ለመጀመር ከላይ ያለውን ያክሉ።",
     "filterPlaceholder": "አቅራቢዎችን ወይም ቁልፎችን አጣራ",
@@ -1347,7 +1348,10 @@
     "versionReady": "ስሪት {version} ለመጫን ዝግጁ ነው",
     "releaseNotes": "የልቀት ማስታወሻዎች",
     "tryAgain": "እንደገና ሞክር",
-    "offline": "የበይነመረብ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።"
+    "offline": "የበይነመረብ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
+    "storeTitle": "ዝማኔዎች ከ Microsoft Store ይመጣሉ",
+    "storeDetail": "የማዋቀሪያውን .exe አይጠቀሙ። የተለየ ውሂብ ያለው ሁለተኛ መተግበሪያ ይጭናል።",
+    "openStore": "Store ክፈት"
   },
   "search": {
     "tab": "Search",
