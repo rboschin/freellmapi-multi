@@ -4,7 +4,7 @@
 
 O FreeLLMAPI é um roteador de modelos de inteligência artificial que você executa localmente. Ele reúne provedores e endpoints personalizados em uma única API, escolhe um modelo disponível para cada solicitação e pode tentar outro quando houver falhas ou limites de uso. As chaves dos provedores são armazenadas criptografadas.
 
-[English](README.md) · **Português (Brasil)** · [Türkçe](README.tr.md) · [简体中文](README.zh-cn.md) · [Русский](README.ru.md) · [O'zbekcha](README.uz.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+[English](README.md) · [简体中文](README.zh-cn.md) · [العربية](README.ar.md) · **Português (Brasil)** · [Русский](README.ru.md) · [日本語](README.ja.md) · [Tiếng Việt](README.vi.md) · [Türkçe](README.tr.md) · [廣東話](README.zh-HK.md) · [한국어](README.ko.md) · [O'zbekcha](README.uz.md) · [Беларуская](README.be.md)
 
 [Catálogo de modelos](https://freellmapi.co/models.html) · [Documentação completa em inglês](docs/en/README.md)
 
@@ -40,7 +40,7 @@ O script cria o diretório `~/freellmapi`, gera uma chave de criptografia e inic
 
 ### Desenvolvimento local no Windows
 
-Requisitos: Node.js >= 20.18 e < 25, e npm >= 10.
+Requisitos: Node.js >= 20.18 e npm >= 10.
 
 ```powershell
 git clone https://github.com/tashfeenahmed/freellmapi.git

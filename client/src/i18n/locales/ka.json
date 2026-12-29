@@ -69,9 +69,12 @@
     "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
-    "oidcErrorFailed": "Single sign-on failed. Please try again."
+    "oidcErrorFailed": "Single sign-on failed. Please try again.",
+    "serverUnreachableNotice": "სერვერთან დაკავშირება ვერ ხერხდება. ამ გვერდზე თქვენი სამუშაო შენარჩუნდება.",
+    "reauthProxyTitle": "პროქსის შესაცვლელად შეიყვანეთ პაროლი"
   },
   "common": {
+    "add": "დამატება",
     "save": "შენახვა",
     "saving": "მიმდინარეობს შენახვა…",
     "cancel": "გაუქმება",
@@ -101,6 +104,7 @@
     "success": "წარმატებები",
     "failures": "წარუმატებლობები",
     "dismiss": "გაუქმება",
+    "undo": "Undo",
     "status": "სტატუსი"
   },
   "settings": {
@@ -180,14 +184,18 @@
     "updateNow": "ახლავე განახლება",
     "updatingContainer": "ახალი იმიჯის ჩამოტვირთვა და გადატვირთვა. გვერდი გადაიტვირთება, როცა FreeLLMAPI დაბრუნდება.",
     "updateNowFailed": "განახლების სერვისმა მოთხოვნა არ მიიღო. შეამოწმეთ, მუშაობს თუ არა watchtower კონტეინერი.",
-    "updateNowTimeout": "FreeLLMAPI 5 წუთის შემდეგაც არ გადაიტვირთა. შეამოწმეთ watchtower კონტეინერის ჟურნალები.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
     "injectSystemDateOff": "Off",
     "injectSystemDateWebSearch": "Web search",
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "მხოლოდ ახლა ხელმისაწვდომი მოდელების ჩვენება",
-    "readyOnlyModelsHelp": "აპები, რომლებიც მოდელების სიას ტვირთავენ, მაგალითად Open WebUI, დაინახავენ მხოლოდ იმ მოდელებს, რომლებსაც ახლა შეუძლიათ მოთხოვნის მიღება. მოდელი ხელახლა გამოჩნდება, როგორც კი შეძლებს. აპს მაინც შეუძლია სრული სიის მოთხოვნა."
+    "readyOnlyModelsHelp": "აპები, რომლებიც მოდელების სიას ტვირთავენ, მაგალითად Open WebUI, დაინახავენ მხოლოდ იმ მოდელებს, რომლებსაც ახლა შეუძლიათ მოთხოვნის მიღება. მოდელი ხელახლა გამოჩნდება, როგორც კი შეძლებს. აპს მაინც შეუძლია სრული სიის მოთხოვნა.",
+    "providerModels": "თითოეული პროვაიდერის მოდელების ცალკე ჩვენება",
+    "providerModelsHelp": "აპები, რომლებიც მოდელების სიას ტვირთავენ, მაგალითად Open WebUI, ხედავენ ისეთ სახელებსაც, როგორიცაა groq:llama-3.3-70b. აირჩიეთ ასეთი სახელი, რომ მხოლოდ ეს პროვაიდერი გამოიყენოთ. ჩვეულებრივი სახელები სიაში რჩება.",
+    "keepPartialAnswers": "ნაწილობრივი პასუხების შენახვა",
+    "keepPartialAnswersHelp": "თუ მომწოდებელი ჩატის ნაკადური პასუხის დროს შეფერხდება, პასუხი დასრულდება უკვე მიღებული ტექსტით და არა შეცდომით. მხოლოდ /v1/chat/completions-ისთვის.",
+    "updateNowSlow": "ჩვეულებრივზე მეტ ხანს გრძელდება. დასრულებისას გვერდი თავიდან ჩაიტვირთება."
   },
   "models": {
     "title": "მოდელები",
@@ -307,9 +315,31 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
-    "enabledOfShown": "{enabled} of {shown} shown models are in the chain"
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
+    "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
+    "egressHeading": "ქსელის მარშრუტი",
+    "egressInherit": "მემკვიდრეობით",
+    "egressDirect": "პირდაპირი კავშირი",
+    "egressProxy": "პროქსის საშუალებით",
+    "egressProxyUrl": "პროქსის ან VPN-ის მისამართი",
+    "egressGlobalProxy": "გლობალური პროქსი",
+    "egressViaProxy": "პროქსის საშუალებით {host}",
+    "egressInheritNow": "იყენებს გასაღების, პროვაიდერის და გლობალურ პარამეტრებს. ახლა: {route}.",
+    "egressProxyEmpty": "ცარიელის შემთხვევაში გამოიყენება გლობალური პროქსის მისამართი.",
+    "egressHint": "ამ მარშრუტს იყენებს მხოლოდ ამ პროვაიდერის მოდელი. ჯანმრთელობის შემოწმებები და ხელახალი ცდებიც მას იყენებს.",
+    "egressTest": "მარშრუტის ტესტი",
+    "egressTestOk": "პროვაიდერთან კავშირი {ms} ms-ში",
+    "egressTestFail": "პროვაიდერთან დაკავშირება ვერ მოხერხდა: {reason}",
+    "egressBadgeProxy": "პროქსი",
+    "egressAccordion": "პროქსის პარამეტრები",
+    "egressInheritShort": "მემკვიდრეობით ({route})",
+    "aliasMergeLoadFailed": "შენახული ფსევდონიმების ჩატვირთვა ვერ მოხერხდა. რედაქტირებისთვის თავიდან ჩატვირთეთ."
   },
   "strategies": {
     "explore": "გაუზომავი მოდელების შესწავლა",
@@ -320,11 +350,16 @@
     "keySelectionRoundRobin": "რიგრიგობით",
     "keySelectionHint": "როგორ ხდება არჩევანი ერთი და იმავე პროვაიდერის რამდენიმე გასაღებს შორის. ავტომატური ინარჩუნებს მიმდინარე როტაციას; ყველაზე ნაკლები დარჩენილი ალაგებს გასაღებებს დაფიქსირებული კვოტის მიხედვით და ჯერ იმას სცდის, რომელსაც ყველაზე მეტი დარჩა. რიგრიგობით იყენებს გასაღებებს რიგის მიხედვით, თითოზე ერთ მოთხოვნას.",
     "cooldownCeiling": "ყველაზე ხანგრძლივი ავტომატური გაგრილება",
-    "cooldownCeilingHint": "ზღუდავს, რამდენ ხანს შეუძლია მარშრუტიზატორის საკუთარ ვარაუდებს წარუმატებელი გასაღებისა და მოდელის წყვილის გამორთვა. კიბე ჩვეულებრივ 2 წთ, 10 წთ, 1 სთ, 24 სთ იზრდება, ხოლო კრედიტის ან დონის შეცდომები ერთი დღით გამორთავს. პროვაიდერის მითითებული ხელახლა ცდის დროები არასდროს მცირდება.",
+    "cooldownCeilingHint": "ეხება მხოლოდ სიჩქარის ლიმიტით გამოწვეულ პაუზებს. ზღუდავს, რამდენ ხანს შეუძლია მარშრუტიზატორის საკუთარ ვარაუდებს წარუმატებელი გასაღებისა და მოდელის წყვილის გამორთვა. კიბე ჩვეულებრივ 2 წთ, 10 წთ, 1 სთ, 24 სთ იზრდება, ხოლო კრედიტის ან დონის შეცდომები ერთი დღით გამორთავს. პროვაიდერის მითითებული ხელახლა ცდის დროები არასდროს მცირდება.",
     "cooldownCeilingDefault": "ნაგულისხმევი (24 სთ-მდე)",
     "cooldownCeiling10m": "10 წუთი",
     "cooldownCeiling1h": "1 საათი",
     "cooldownCeiling6h": "6 საათი",
+    "maxConcurrencyPerKey": "ერთდროული მოთხოვნების მაქსიმუმი თითო გასაღებზე",
+    "maxConcurrencyPerKeyHint": "რამდენი მოთხოვნის შესრულება შეუძლია ერთ გასაღებს ერთდროულად. თუ გასაღები დაკავებულია, პასუხობს სხვა თავისუფალი მოდელი. თუ თავისუფალი არ არის, მოთხოვნა 30 წამამდე ელოდება.",
+    "maxConcurrencyPerKeyDefault": "ნაგულისხმევი",
+    "maxConcurrencyPerKeyUnlimited": "შეუზღუდავი",
+    "maxConcurrencyPerKeyAdd": "ერთი პროვაიდერის შეზღუდვა",
     "moreOptions": "მეტი პარამეტრი",
     "peakActive": "(პიკის საათები)",
     "peakActiveHint": "პიკის საათების კორექტირება ამჟამად აქტიურია, ამიტომ ეს არ არის თავად წინასწარი პარამეტრის წონები: სიჩქარის წონის 60% გადავიდა საიმედოობაზე.",
@@ -447,6 +482,8 @@
     "anthropicSave": "რუკების შენახვა",
     "anthropicSaved": "შენახულია",
     "anthropicNote": "Anthropic კლიენტები ინარჩუნებენ ჩაშენებულ Claude მოდელების სახელებს; ზემოთ მოყვანილი რუქა წყვეტს, თუ როგორ მოხვდება თითოეული მათგანი თქვენს აუზში.",
+    "anthropicRefuse": "Claude-ის სახელების უარყოფა მოდელის გარეშე",
+    "anthropicRefuseHint": "როცა ზემოთ ოჯახი ავტომატურზეა, სხვა მოდელის პასუხის ნაცვლად შეცდომა ბრუნდება.",
     "familyDefault": "ნაგულისხმევი",
     "familyOpus": "ოპუსი",
     "familySonnet": "სონეტი",
@@ -635,6 +672,10 @@
     "ollamaKeyRequired": "საჭიროა API გასაღები",
     "claudeAliases": "Claude Code აღმოჩენის ალიასები",
     "claudeAliasesHint": "გამოაჩინეთ claude/<model> ალიასები, რომ გეითვეის მოდელის ამრჩევმა შეძლოს კატალოგის ჩამოთვლა.",
+    "allowedWebsitesTitle": "ნებადართული ვებსაიტები",
+    "allowedWebsitesDesc": "ამ ვებსაიტებს შეუძლიათ სერვერის გამოძახება ბრაუზერიდან. მათ მაინც სჭირდებათ თქვენი API გასაღები.",
+    "requestLimitTitle": "მოთხოვნების ლიმიტი",
+    "requestLimitDesc": "მოთხოვნები წუთში ერთი IP მისამართიდან. 0 ნიშნავს ლიმიტის გარეშე.",
     "mcpServer": "MCP სერვერი",
     "mcpServerHint": "აქვეყნებს /mcp წერტილს აგენტური კლიენტებისთვის. ახალ ინსტალაციებზე თავიდან გამორთულია.",
     "urlTokensTitle": "გაუქმებადი URL ტოკენები",
@@ -750,6 +791,8 @@
     "testThrottled": "გთხოვთ მოიცადოთ {seconds}წმ ამ მოდელის ხელახლა შემოწმებამდე.",
     "noModelsForProvider": "ამ პროვაიდერისთვის მოდელები არ არის კონფიგურირებული.",
     "testModels": "მოდელების ტესტირება",
+    "dailyRequestCapLabel": "დღიური მოთხოვნების ლიმიტი",
+    "dailyTokenCapLabel": "დღიური ტოკენების ლიმიტი",
     "monthlyRequestCapLabel": "თვიური მოთხოვნების ლიმიტი",
     "monthlyTokenCapLabel": "თვიური ტოკენების ლიმიტი",
     "capUnlimitedPlaceholder": "შეუზღუდავი",
@@ -770,7 +813,13 @@
     "groupHandleCopyFailed": "Couldn't copy to the clipboard",
     "capUsagePercent": "{used} of {cap} ({pct}%)",
     "capWarning80": "Over 80% of this cap — the server logs a budget alert at this point.",
-    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset."
+    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset.",
+    "modelRoutes": "მოდელები საკუთარი მარშრუტით",
+    "modelRoutesHint": "ეს მოდელები ზემოთ მოცემულ პარამეტრებს არ იყენებს. შეცვალეთ მოდელის გვერდზე.",
+    "modelRoutesReset": "გადატვირთვა",
+    "modelRoutesResetAll": "ყველას გადატვირთვა",
+    "proxyInherited": "გამოიყენება {source}-დან. შესანარჩუნებლად ველი ცარიელი დატოვეთ.",
+    "proxyFromEnvLocked": "{source} სერვერზეა დაყენებული და ამ ველზე უპირატესია."
   },
   "backups": {
     "title": "Backups",
@@ -898,7 +947,47 @@
     "cacheHitRateHint": "{hits} მოხვედრა {misses} აცდენის წინააღმდეგ სერვერის გაშვებიდან · თავიდან აცილებულია {requests} მოთხოვნა პროვაიდერთან",
     "usageByClientProfile": "Usage by client profile",
     "clientProfileTimeline": "Client profile requests over time",
-    "clientProfileColumn": "Client profile"
+    "clientProfileColumn": "Client profile",
+    "wrapped": {
+      "button": "2026 Wrapped",
+      "new": "ახალი",
+      "title": "FreeLLMAPI Wrapped",
+      "retry": "ხელახლა ცდა",
+      "error": "Wrapped-ის შეჯამება ვერ ჩაიტვირთა.",
+      "emptyTitle": "აქტივობა ჯერ არ არის",
+      "video": {
+        "heading": "შექმენით თქვენი {year} Wrapped",
+        "intro": "მოკლე ვიდეო და ფოტოები თქვენი წლის შესახებ, მუსიკით. ჩვენი სერვერი ქმნის მას და გაძლევთ პირად ბმულს freellmapi.co-ზე. ეს რამდენიმე წუთს გრძელდება.",
+        "sendTotals": "მოთხოვნებისა და ტოკენების ჯამები",
+        "sendDaily": "მოთხოვნები დღეში",
+        "sendTop": "ტოპ 5 მოდელი და პროვაიდერი",
+        "sendTried": "რამდენი მოდელი სცადეთ",
+        "notPrompts": "არანაირი პრომპტი ან პასუხი",
+        "notEndpoints": "არანაირი საკუთარი endpoint-ის URL ან მოდელის სახელი",
+        "period": "{from}-დან {to}-მდე · {requests} მოთხოვნა",
+        "make": "ჩემი Wrapped-ის შექმნა",
+        "sending": "იგზავნება…",
+        "sampleLabel": "Wrapped-ის ნიმუში ვიდეო გამოგონილი რიცხვებით",
+        "empty": "გაგზავნეთ რამდენიმე მოთხოვნა წელს, რომ შექმნათ თქვენი Wrapped ვიდეო.",
+        "queueTitle": "რიგში ხართ",
+        "readyTitle": "თქვენი Wrapped მზადაა",
+        "queued": "რიგში #{position}. დაახლოებით {minutes} წთ.",
+        "rendering": "ახლა იქმნება თქვენი სლაიდები. დაახლოებით {minutes} წთ.",
+        "ready": "გახსენით სანახავად, ვიდეოს ჩამოსატვირთად და ფოტოების შესანახად.",
+        "failed": "ჩვენს მხარეს რაღაც შეცდომა მოხდა. სცადეთ ხელახლა.",
+        "checking": "სტატუსის შემოწმება.",
+        "copy": "ბმულის კოპირება",
+        "shareNote": "ეს არის გასაზიარებელი ბმული. ვისაც ის აქვს, შეუძლია ნახოს. ვადა იწურება {date}.",
+        "shareNoteNoDate": "ეს არის გასაზიარებელი ბმული. ვისაც ის აქვს, შეუძლია ნახოს.",
+        "open": "ჩემი Wrapped-ის გახსნა",
+        "again": "სცადეთ ხელახლა",
+        "errorLimit": "დღეს უკვე შექმენით რამდენიმე Wrapped. სცადეთ ხვალ.",
+        "errorBusy": "ახლა ბევრი ადამიანი ქმნის Wrapped-ს. სცადეთ რამდენიმე წუთში.",
+        "errorSend": "Wrapped სერვისთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა."
+      }
+    },
+    "loadFailedTitle": "ანალიტიკის ჩატვირთვა ვერ მოხერხდა",
+    "loadFailedDescription": "სერვერმა არ უპასუხა. თქვენი მონაცემები უსაფრთხოა."
   },
   "logs": {
     "title": "ჟურნალი",
@@ -972,6 +1061,7 @@
     "reasoningHigh": "მაღალი",
     "thinkingBudget": "ფიქრის ბიუჯეტი",
     "errorTitle": "მოთხოვნა ვერ მოხერხდა",
+    "saveFailed": "ამ საუბრის შენახვა ვერ მოხერხდა.",
     "attach": "ფაილების მიმაგრება",
     "addMenu": "Add files and tools",
     "attachTooMany": "ერთ შეტყობინებაზე შეგიძლიათ მაქსიმუმ {count} ფაილის მიმაგრება.",
@@ -1072,7 +1162,10 @@
     "searchPlaceholder": "Search models…",
     "providerFilterLabel": "Filter by provider",
     "providerAll": "All providers",
-    "noMatch": "No models match your search."
+    "noMatch": "No models match your search.",
+    "unavailableTitle": "ახლა მიუწვდომელია",
+    "unavailableHint": "გამორთულია, გასაღების გარეშეა ან გაერთიანებული მოდელის ნაწილია. Fusion მათ გამოტოვებს.",
+    "removeMember": "წაშლა"
   },
   "premium": {
     "title": "პრემიუმი",
@@ -1106,8 +1199,10 @@
     "activating": "მიმდინარეობს გააქტიურება…",
     "keyHint": "თქვენი გასაღები არის შესყიდვის ელფოსტაში და შეკვეთის შემდგომ გვერდზე. დაკარგე?",
     "recoverKey": "აღადგინეთ იგი საიტზე",
-    "upsellTitle": "იცხოვრე 19 დოლარად წელიწადში",
+    "upsellTitle": "FreeLLMAPI Premium: წელიწადში 19 $",
     "upsellDescription": "ახალი უფასო მოდელები მათი არსებობის მომენტში, ნაცვლად 30 დღის შემდეგ. ერთი გასაღები, ყველა მოწყობილობა. გააუქმეთ ნებისმიერ დროს; როუტერი სამუდამოდ თავისუფალი რჩება.",
+    "aheadLabel": "ახალი მოდელები ცოცხალ არხში, რომლებიც უფასო კატალოგში ჯერ არ არის",
+    "ownKeys": "მოთხოვნები კვლავ იყენებს თქვენს საკუთარ პროვაიდერის გასაღებებს და პროვაიდერების უფასო ლიმიტებს.",
     "goPremium": "გადადით პრემიუმზე",
     "bundled": "შეფუთული",
     "planGeneric": "პრემიუმი"
@@ -1172,7 +1267,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "რაღაც შეფერხდა",
@@ -1249,7 +1345,9 @@
       "intro": "დააკავშირეთ კოდირების ხელსაწყოები ერთ უფასო მოდელების გეითვეისთან გენერირებული, სარეზერვო ასლისთვის უსაფრთხო კონფიგურაციით.",
       "all": "აგენტები",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT-ის დესკტოპის აპი იმავე პარამეტრებს იყენებს, ამიტომ ისიც FreeLLMAPI-ზე გადავა. ამის გაუქმება აქ ნებისმიერ დროს შეგიძლიათ.",
+      "undone": "თქვენი წინა პარამეტრები აღდგა. თუ {name} და ChatGPT-ის დესკტოპის აპი გახსნილია, ხელახლა გაუშვით."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1341,7 +1439,20 @@
     "strategyBalanced": "Balanced",
     "strategySmartest": "Smartest",
     "strategyFastest": "Fastest",
-    "strategyReliable": "Most reliable"
+    "strategyReliable": "Most reliable",
+    "rules": "საკვანძო სიტყვების წესები",
+    "rulesHint": "კატალოგის მოდელების ამ ჯაჭვში დამატება სახელით",
+    "rulesInclude": "დაამატე მოდელები, რომელთა სახელი შეიცავს",
+    "rulesIncludePlaceholder": "coder, devstral",
+    "rulesExclude": "გარდა სახელებისა, რომლებიც შეიცავს",
+    "rulesExcludePlaceholder": "mini",
+    "rulesMatches": "ახლა ემთხვევა: {count}",
+    "rulesMore": "+{count} კიდევ",
+    "rulesNone": "ამ სიტყვებს კატალოგის არცერთი მოდელი არ ემთხვევა.",
+    "rulesNote": "კატალოგის განახლებისას ახალი შესაბამისი მოდელები ამ ჯაჭვს უერთდება. თქვენ მიერ წაშლილი მოდელი აღარ დაბრუნდება.",
+    "rulesSaved": "ამატებს: {words}",
+    "rulesSavedHint": "კატალოგის მოდელები, რომელთა სახელში ეს სიტყვებია, ავტომატურად უერთდება ამ ჯაჭვს.",
+    "rulesFailed": "საკვანძო სიტყვების წესების შენახვა ვერ მოხერხდა."
   },
   "updates": {
     "versionAvailable": "ხელმისაწვდომია ვერსია {version}",
@@ -1351,7 +1462,10 @@
     "offline": "შეამოწმეთ ინტერნეტკავშირი და სცადეთ ხელახლა.",
     "storeTitle": "განახლებები მოდის Microsoft Store-დან",
     "storeDetail": "ნუ გამოიყენებთ ინსტალერს .exe. ის აყენებს მეორე აპს ცალკე მონაცემებით.",
-    "openStore": "Store-ის გახსნა"
+    "openStore": "Store-ის გახსნა",
+    "checksOffTitle": "განახლებების შემოწმება გამორთულია",
+    "checksOffDetail": "სერვერზე დაყენებულია FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffSwitch": "გამორთულია სერვერის პარამეტრით."
   },
   "search": {
     "tab": "Search",
@@ -1363,6 +1477,7 @@
     "creditsPerSearchOther": "{count} credits / search",
     "default": "Default",
     "makeDefault": "Make default",
+    "healthyKeys": "მოქმედი გასაღებები: {healthy}/{total}",
     "premiumBadge": "Premium · free from {date}",
     "thisMonth": "{count} this month",
     "featureNews": "news",
@@ -1432,5 +1547,29 @@
     "keyPausedUntil": "შეჩერებულია {time}-მდე",
     "keyPaused": "შეჩერებულია ლიმიტის გამო",
     "groupPaused": "{count} შეჩერებული"
+  },
+  "agentLink": {
+    "title": "აგენტის დაკავშირება",
+    "body": "{client} ამ კომპიუტერზე ითხოვს თქვენი FreeLLMAPI როუტერის გამოყენებას.",
+    "code": "შეამოწმეთ, რომ თქვენი აგენტი იმავე კოდს აჩვენებს:",
+    "access": "დამტკიცებით ის მიიღებს თქვენს ერთიან API გასაღებს და ჩაირთვება MCP სერვერი. ის ვერ ხედავს თქვენი პროვაიდერების გასაღებებს.",
+    "approve": "დამტკიცება",
+    "deny": "უარყოფა",
+    "approved": "დაკავშირებულია. გასაგრძელებლად დაბრუნდით თქვენს აგენტთან.",
+    "denied": "მოთხოვნა უარყოფილია. არაფერი გაზიარებულა.",
+    "expired": "ამ მოთხოვნას ვადა გაუვიდა ან უკვე გამოყენებულია. სთხოვეთ აგენტს ხელახლა დაკავშირება."
+  },
+  "tiers": {
+    "title": "Priority tiers",
+    "description": "Optional strict order for groups of models in this chain. With no tiers, routing behaves as today.",
+    "count": "{count} tiers",
+    "add": "Add tier",
+    "defaultName": "Tier {n}",
+    "namePlaceholder": "Tier name",
+    "nameRequired": "Every tier needs a name.",
+    "untieredHint": "After the tiers: {count} other models, ranked by the routing strategy.",
+    "delete": "Delete tier",
+    "saveFailed": "Could not save the tiers.",
+    "loadFailed": "Could not load the tiers."
   }
 }

@@ -61,6 +61,14 @@ import * as mediaSourceProvenance from '../migrations/20261125_000001_media_sour
 import * as customDecisionFormat from '../migrations/20261130_000001_custom_decision_format.js';
 import * as requestAttemptsPointer from '../migrations/20261201_000001_request_attempts_pointer.js';
 import * as chainRetirementMark from '../migrations/20261203_000001_chain_retirement_mark.js';
+import * as chainKeywordRules from '../migrations/20261209_000001_chain_keyword_rules.js';
+import * as modelEgress from '../migrations/20261209_000002_model_egress.js';
+import * as playgroundAttachments from '../migrations/20261211_000001_playground_attachments.js';
+import * as tombstoneCatalogAck from '../migrations/20261216_000001_tombstone_catalog_ack.js';
+import * as providerDailyCaps from '../migrations/20261222_000001_provider_daily_caps.js';
+import * as routingTiers from '../migrations/20261223_000001_routing_tiers.js';
+import * as removeLogfareProvider from '../migrations/20261224_000001_remove_logfare_provider.js';
+import * as removeOnomeoProvider from '../migrations/20261227_000001_remove_onomeo_provider.js';
 
 export interface MigrationModule {
   up(db: Db): void;
@@ -134,6 +142,14 @@ export const MEDIA_SOURCE_PROVENANCE_FILENAME = '20261125_000001_media_source_pr
 export const CUSTOM_DECISION_FORMAT_FILENAME = '20261130_000001_custom_decision_format.ts';
 export const REQUEST_ATTEMPTS_POINTER_FILENAME = '20261201_000001_request_attempts_pointer.ts';
 export const CHAIN_RETIREMENT_MARK_FILENAME = '20261203_000001_chain_retirement_mark.ts';
+export const CHAIN_KEYWORD_RULES_FILENAME = '20261209_000001_chain_keyword_rules.ts';
+export const MODEL_EGRESS_FILENAME = '20261209_000002_model_egress.ts';
+export const PLAYGROUND_ATTACHMENTS_FILENAME = '20261211_000001_playground_attachments.ts';
+export const TOMBSTONE_CATALOG_ACK_FILENAME = '20261216_000001_tombstone_catalog_ack.ts';
+export const PROVIDER_DAILY_CAPS_FILENAME = '20261222_000001_provider_daily_caps.ts';
+export const ROUTING_TIERS_FILENAME = '20261223_000001_routing_tiers.ts';
+export const REMOVE_LOGFARE_PROVIDER_FILENAME = '20261224_000001_remove_logfare_provider.ts';
+export const REMOVE_ONOMEO_PROVIDER_FILENAME = '20261227_000001_remove_onomeo_provider.ts';
 
 export const DEFAULT_MIGRATIONS: readonly DefaultMigration[] = [
   { filename: LEGACY_BASELINE_FILENAME, module: legacyBaseline },
@@ -198,4 +214,12 @@ export const DEFAULT_MIGRATIONS: readonly DefaultMigration[] = [
   { filename: CUSTOM_DECISION_FORMAT_FILENAME, module: customDecisionFormat },
   { filename: REQUEST_ATTEMPTS_POINTER_FILENAME, module: requestAttemptsPointer },
   { filename: CHAIN_RETIREMENT_MARK_FILENAME, module: chainRetirementMark },
+  { filename: CHAIN_KEYWORD_RULES_FILENAME, module: chainKeywordRules },
+  { filename: MODEL_EGRESS_FILENAME, module: modelEgress },
+  { filename: PLAYGROUND_ATTACHMENTS_FILENAME, module: playgroundAttachments },
+  { filename: TOMBSTONE_CATALOG_ACK_FILENAME, module: tombstoneCatalogAck },
+  { filename: PROVIDER_DAILY_CAPS_FILENAME, module: providerDailyCaps },
+  { filename: ROUTING_TIERS_FILENAME, module: routingTiers },
+  { filename: REMOVE_LOGFARE_PROVIDER_FILENAME, module: removeLogfareProvider },
+  { filename: REMOVE_ONOMEO_PROVIDER_FILENAME, module: removeOnomeoProvider },
 ];
